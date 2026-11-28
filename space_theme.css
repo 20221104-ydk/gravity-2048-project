@@ -1,0 +1,328 @@
+/* 개선 2: 우주 + 테트리스 블록 테마
+   main.css(원본)는 그대로 두고, 이 파일을 뒤에 불러 덮어쓴다. 원본과 비교하기 쉽게 하려는 것. */
+
+:root {
+  --space-deep: #05061a;
+  --space-mid: #12123a;
+  --neon-cyan: #00e5ff;
+  --neon-pink: #ff3df2;
+  --panel: rgba(16, 18, 52, 0.85);
+  --panel-line: rgba(0, 229, 255, 0.35);
+  --text-main: #e6ecff;
+  --text-dim: #9aa3d6;
+  --block-font: "Consolas", "D2Coding", "Courier New", monospace;
+}
+
+html, body {
+  background: radial-gradient(ellipse at 50% 0%, var(--space-mid) 0%, var(--space-deep) 70%) fixed;
+  color: var(--text-main);
+  min-height: 100%;
+}
+
+/* 별 두 겹: 작은 별은 느리게, 큰 별은 빠르게 흘러 깊이감을 준다 */
+.space-stars {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: repeat;
+}
+.stars-small {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #cde, transparent),
+    radial-gradient(1px 1px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 180px, #bcf, transparent),
+    radial-gradient(1px 1px at 50px 210px, #fff, transparent);
+  background-size: 260px 240px;
+  animation: drift-stars 120s linear infinite;
+  opacity: 0.7;
+}
+.stars-large {
+  background-image:
+    radial-gradient(2px 2px at 70px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 300px 260px, #9ff, transparent),
+    radial-gradient(2px 2px at 180px 390px, #f9f, transparent);
+  background-size: 420px 460px;
+  animation: drift-stars 60s linear infinite, twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes drift-stars {
+  from { background-position: 0 0; }
+  to   { background-position: 0 1000px; }
+}
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+.container { position: relative; z-index: 1; }
+
+/* 제목·점수 */
+h1.title {
+  font-family: var(--block-font);
+  color: #fff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 8px var(--neon-cyan), 0 0 24px var(--neon-cyan), 4px 4px 0 var(--neon-pink);
+  font-size: 64px;
+  line-height: 1.05;
+}
+/* 제목이 길어 두 줄로: 작은 윗줄 + 큰 아랫줄 */
+h1.title .title-small { display: block; font-size: 24px; letter-spacing: 2px; }
+@media screen and (max-width: 520px) {
+  h1.title { font-size: 40px; }
+  h1.title .title-small { font-size: 16px; }
+}
+
+.score-container, .best-container {
+  background: var(--panel);
+  border: 2px solid var(--panel-line);
+  border-radius: 0;
+  font-family: var(--block-font);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+}
+.score-container:after, .best-container:after { color: var(--text-dim); }
+.score-container:after { content: "SCORE"; }
+.best-container:after { content: "BEST"; }
+.score-container .score-addition, .best-container .score-addition { color: var(--neon-pink); }
+
+a, p, .game-intro { color: var(--text-main); }
+.game-explanation, .container > p { color: var(--text-dim); }
+.container > p strong, .game-explanation strong { color: var(--neon-cyan); }
+hr { border-bottom-color: var(--panel-line); }
+
+/* 버튼: 테트리스 블록처럼 각지고 입체 */
+.button-group { float: right; }
+.button-group a { float: left; margin-left: 8px; }
+
+.restart-button, .game-container .game-message a {
+  display: inline-block;
+  height: 40px;
+  line-height: 42px;
+  padding: 0 16px;
+  border-radius: 0;
+  text-decoration: none;
+  font-family: var(--block-font);
+  font-weight: bold;
+  color: #fff;
+  background: #6c2bd9;
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.35), inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 80ms, filter 80ms;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.restart-button:hover, .game-container .game-message a:hover { filter: brightness(1.2); }
+.restart-button:active, .game-container .game-message a:active { transform: translateY(2px); }
+
+/* 판: 테트리스 우물처럼 어두운 칸 + 네온 테두리 */
+.game-container {
+  background: rgba(8, 10, 34, 0.92);
+  border: 3px solid var(--neon-cyan);
+  border-radius: 0;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.45), inset 0 0 30px rgba(0, 229, 255, 0.12);
+}
+.grid-cell {
+  border-radius: 0;
+  background: rgba(40, 46, 110, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(120, 140, 255, 0.18);
+}
+
+/* 블록: 밝은 윗면 + 어두운 아랫면 = 테트리스 블록 입체감 */
+.tile .tile-inner {
+  border-radius: 0;
+  font-family: var(--block-font);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  --bevel: inset 6px 6px 0 rgba(255, 255, 255, 0.4), inset -6px -6px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: var(--bevel);
+}
+/* 테트리스 일곱 조각 색을 숫자 순서대로 쓰고, 커질수록 빛을 세게 */
+.tile.tile-2 .tile-inner    { background: #00c8e6; box-shadow: var(--bevel); }
+.tile.tile-4 .tile-inner    { background: #2f5bff; box-shadow: var(--bevel); }
+.tile.tile-8 .tile-inner    { background: #ff8a00; box-shadow: var(--bevel); }
+.tile.tile-16 .tile-inner   { background: #e6c200; box-shadow: var(--bevel); }
+.tile.tile-32 .tile-inner   { background: #22c55e; box-shadow: var(--bevel); }
+.tile.tile-64 .tile-inner   { background: #a020f0; box-shadow: var(--bevel); }
+.tile.tile-128 .tile-inner  { background: #ef233c; box-shadow: var(--bevel), 0 0 14px 2px rgba(239, 35, 60, 0.6); }
+.tile.tile-256 .tile-inner  { background: #ff3df2; box-shadow: var(--bevel), 0 0 16px 3px rgba(255, 61, 242, 0.6); }
+.tile.tile-512 .tile-inner  { background: #00e5ff; box-shadow: var(--bevel), 0 0 18px 4px rgba(0, 229, 255, 0.7); }
+.tile.tile-1024 .tile-inner { background: #7cff4f; box-shadow: var(--bevel), 0 0 22px 5px rgba(124, 255, 79, 0.7); }
+.tile.tile-2048 .tile-inner { background: #ffd700; box-shadow: var(--bevel), 0 0 30px 8px rgba(255, 215, 0, 0.85); }
+.tile.tile-super .tile-inner {
+  background: linear-gradient(135deg, #ff3df2, #00e5ff);
+  box-shadow: var(--bevel), 0 0 30px 8px rgba(255, 255, 255, 0.6);
+}
+
+/* 6×6 판: 칸 86px + 간격 12px = 한 칸 이동 98px (판 600px)
+   원본은 4×4 자리를 칸마다 따로 적었지만, 여기선 줄·칸 번호 변수로 계산한다 */
+.container { width: 600px; }
+.game-container { width: 600px; height: 600px; padding: 12px; --step: 98px; }
+.grid-row { margin-bottom: 12px; }
+.grid-cell { width: 86px; height: 86px; margin-right: 12px; }
+.game-container .tile, .game-container .tile .tile-inner { width: 86px; height: 86px; line-height: 86px; }
+.game-container .tile-container .tile {
+  -webkit-transform: translate(calc(var(--col) * var(--step)), calc(var(--row) * var(--step)));
+  transform: translate(calc(var(--col) * var(--step)), calc(var(--row) * var(--step)));
+}
+.tile-col-1 { --col: 0; } .tile-col-2 { --col: 1; } .tile-col-3 { --col: 2; }
+.tile-col-4 { --col: 3; } .tile-col-5 { --col: 4; } .tile-col-6 { --col: 5; }
+.tile-row-1 { --row: 0; } .tile-row-2 { --row: 1; } .tile-row-3 { --row: 2; }
+.tile-row-4 { --row: 3; } .tile-row-5 { --row: 4; } .tile-row-6 { --row: 5; }
+
+.game-container .tile .tile-inner { font-size: 40px; position: relative; }
+.game-container .tile.tile-128 .tile-inner,
+.game-container .tile.tile-256 .tile-inner,
+.game-container .tile.tile-512 .tile-inner { font-size: 32px; }
+.game-container .tile.tile-1024 .tile-inner,
+.game-container .tile.tile-2048 .tile-inner { font-size: 26px; }
+.game-container .tile.tile-super .tile-inner { font-size: 22px; }
+.game-container .game-message p { margin-top: 240px; }
+
+/* 음악·효과음 버튼 */
+.sound-controls { margin-top: 14px; text-align: center; }
+.music-button, .effects-button {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 0 14px;
+  height: 34px;
+  line-height: 34px;
+  text-decoration: none;
+  font-family: var(--block-font);
+  color: #fff;
+  background: #2b2f7a;
+  border: 2px solid var(--panel-line);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.music-button.disabled, .effects-button.disabled { opacity: 0.45; }
+.sound-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+.sound-row .music-button, .sound-row .effects-button { width: 150px; text-align: center; margin: 0; }
+.music-volume, .effects-volume { width: 200px; accent-color: var(--neon-cyan); cursor: pointer; }
+.music-level, .effects-level { width: 32px; font-family: var(--block-font); color: var(--neon-cyan); text-align: right; }
+@media screen and (max-width: 520px) {
+  .sound-row .music-button, .sound-row .effects-button { width: 110px; font-size: 12px; padding: 0 4px; }
+  .music-volume, .effects-volume { width: 110px; }
+}
+
+/* 목성: 알맞은 그림 문자가 없어 줄무늬 원으로 그린다 */
+.tile.tile-special-jupiter .tile-inner { background: radial-gradient(circle, #e0a96d 0%, #5c2e0e 100%); box-shadow: var(--bevel), 0 0 18px 4px rgba(224, 169, 109, 0.8); }
+.tile.tile-special-jupiter .tile-inner::before, .jupiter-icon {
+  content: "";
+  border-radius: 50%;
+  background: repeating-linear-gradient(0deg, #f3d9b1 0 12%, #c8834a 12% 22%, #e8b98a 22% 30%, #9c5a2c 30% 36%);
+  box-shadow: inset -4px -3px 6px rgba(0, 0, 0, 0.45);
+}
+.tile.tile-special-jupiter .tile-inner::before {
+  position: absolute;
+  top: 20%; left: 20%; right: 20%; bottom: 20%;
+}
+.jupiter-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
+
+/* 우주 특수 블록: 어두운 우주색 블록 안에 그림, 종류마다 다른 빛 */
+.game-container .tile[class*="tile-special-"] .tile-inner {
+  font-size: 44px;
+  text-shadow: none;
+  animation: special-pulse 1.6s ease-in-out infinite alternate;
+}
+.tile.tile-special-sun .tile-inner    { background: radial-gradient(circle, #ffb703 0%, #9a3b00 100%); box-shadow: var(--bevel), 0 0 18px 4px rgba(255, 183, 3, 0.8); }
+.tile.tile-special-saturn .tile-inner { background: radial-gradient(circle, #c9a26b 0%, #3d2c5c 100%); box-shadow: var(--bevel), 0 0 18px 4px rgba(201, 162, 107, 0.8); }
+.tile.tile-special-earth .tile-inner  { background: radial-gradient(circle, #3aa0ff 0%, #0b2f5c 100%); box-shadow: var(--bevel), 0 0 18px 4px rgba(58, 160, 255, 0.8); }
+.tile.tile-special-meteor .tile-inner { background: radial-gradient(circle, #8d6e63 0%, #2b1d18 100%); box-shadow: var(--bevel), 0 0 18px 4px rgba(255, 120, 60, 0.7); }
+@keyframes special-pulse {
+  from { filter: brightness(0.9); }
+  to   { filter: brightness(1.25); }
+}
+
+/* 폭발한 칸에 번쩍임 */
+.tile.blast-flash {
+  z-index: 50;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 200, 80, 0.7) 40%, rgba(255, 61, 242, 0) 75%);
+  animation: blast 450ms ease-out forwards;
+}
+@keyframes blast {
+  0%   { opacity: 1; filter: brightness(1.6); }
+  100% { opacity: 0; }
+}
+
+/* 끝났을 때 창 */
+.game-container .game-message { background: rgba(5, 6, 26, 0.75); }
+.game-container .game-message.game-won { background: rgba(60, 40, 0, 0.6); }
+.game-container .game-message p {
+  font-family: var(--block-font);
+  font-size: 46px;
+  color: #fff;
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 30px var(--neon-pink);
+}
+.game-container .game-message.game-won p { text-shadow: 0 0 10px #ffd700, 0 0 30px #ffd700; }
+
+/* 휴대폰 화면(원본 기준 520px 이하) */
+@media screen and (max-width: 520px) {
+  .game-intro { width: 100%; }
+  .button-group { float: none; display: block; clear: both; padding-top: 6px; }
+  .button-group a { width: 48%; margin-left: 0; padding: 0; text-align: center; box-sizing: border-box; }
+  .button-group a + a { margin-left: 4%; }
+  .restart-button { width: auto; margin-top: 0; }
+  .tile .tile-inner { --bevel: inset 3px 3px 0 rgba(255, 255, 255, 0.4), inset -3px -3px 0 rgba(0, 0, 0, 0.35); }
+  /* 휴대폰 6×6: 칸 39px + 간격 6px = 한 칸 45px (판 276px) */
+  .container { width: 280px; }
+  .game-container { width: 276px; height: 276px; padding: 6px; --step: 45px; }
+  .grid-row { margin-bottom: 6px; }
+  .grid-cell { width: 39px; height: 39px; margin-right: 6px; }
+  .game-container .tile, .game-container .tile .tile-inner { width: 39px; height: 39px; line-height: 39px; }
+  .game-container .tile .tile-inner { font-size: 18px; }
+  .game-container .tile.tile-128 .tile-inner,
+  .game-container .tile.tile-256 .tile-inner,
+  .game-container .tile.tile-512 .tile-inner { font-size: 14px; }
+  .game-container .tile.tile-1024 .tile-inner,
+  .game-container .tile.tile-2048 .tile-inner { font-size: 11px; }
+  .game-container .tile.tile-super .tile-inner { font-size: 9px; }
+  .game-container .tile[class*="tile-special-"] .tile-inner { font-size: 20px; }
+  .game-container .game-message p { font-size: 24px; margin-top: 80px; }
+  .game-container .game-message .lower { margin-top: 20px; }
+  .game-container .game-message a { padding: 0 8px; margin-left: 4px; }
+}
+
+/* 개선 4: 판 바깥에서 날아오는 누리호·외계 비행물체 (space_events.js, 1.8초 중 절반에서 충돌) */
+body { overflow-x: hidden; }
+.space-flyer {
+  position: absolute; z-index: 50; pointer-events: none;
+  left: 50%; top: 50%;
+  filter: drop-shadow(0 0 18px rgba(255, 170, 60, 0.9));
+}
+.flyer-rocket { width: 120px; margin: -200px 0 0 -60px; animation: fly-rocket 1.8s ease-in-out forwards; }
+.flyer-rocket svg { width: 120px; height: 400px; display: block; }
+.flyer-label {
+  position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%);
+  color: #fff; font-weight: 700; font-size: 22px; white-space: nowrap;
+  text-shadow: 0 0 8px #0047a0;
+}
+.flyer-ufo {
+  font-size: 220px; line-height: 1; margin: -110px 0 0 -110px;
+  filter: drop-shadow(0 0 24px rgba(120, 255, 160, 0.9));
+  animation: fly-ufo 1.8s ease-in-out forwards;
+}
+@keyframes fly-rocket {
+  0%   { transform: translate(-900px, 700px) rotate(45deg); }
+  50%  { transform: translate(0, 0) rotate(45deg) scale(1.1); }
+  60%  { transform: translate(40px, -40px) rotate(60deg); }
+  100% { transform: translate(1000px, -900px) rotate(45deg); opacity: 0; }
+}
+@keyframes fly-ufo {
+  0%   { transform: translate(900px, -500px) rotate(-15deg); }
+  50%  { transform: translate(0, -60px) rotate(10deg); }
+  60%  { transform: translate(-40px, -80px) rotate(-10deg); }
+  100% { transform: translate(-1000px, -600px) rotate(-20deg); opacity: 0; }
+}
+.board-shake { animation: board-shake 0.4s; }
+@keyframes board-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-12px, 8px); }
+  50% { transform: translate(10px, -10px); }
+  75% { transform: translate(-6px, 6px); }
+}
+
+/* 움직임을 줄이도록 설정한 사람에게는 별을 멈춘다 */
+@media (prefers-reduced-motion: reduce) {
+  .space-stars, .tile[class*="tile-special-"] .tile-inner { animation: none; }
+}

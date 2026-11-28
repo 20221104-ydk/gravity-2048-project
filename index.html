@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>2제곱수부터 시작하는 우주멸망</title>
+
+  <link href="style/main.css" rel="stylesheet" type="text/css">
+  <link href="style/space_theme.css" rel="stylesheet" type="text/css">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x1096.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone 5+ -->
+  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x920.png"  media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone, retina -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <meta name="HandheldFriendly" content="True">
+  <meta name="MobileOptimized" content="320">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
+</head>
+<body>
+  <div class="space-stars stars-small"></div>
+  <div class="space-stars stars-large"></div>
+  <div class="container">
+    <div class="heading">
+      <h1 class="title"><span class="title-small">2제곱수부터 시작하는</span>우주멸망</h1>
+      <div class="scores-container">
+        <div class="score-container">0</div>
+        <div class="best-container">0</div>
+      </div>
+    </div>
+
+    <div class="above-game">
+      <p class="game-intro"><strong>2048 블록</strong>을 만드세요!</p>
+      <div class="button-group">
+        <a class="restart-button">새 게임</a>
+      </div>
+    </div>
+
+    <div class="game-container">
+      <div class="game-message">
+        <p></p>
+        <div class="lower">
+          <a class="keep-playing-button">계속하기</a>
+          <a class="retry-button">다시 하기</a>
+        </div>
+      </div>
+
+      <!-- 6×6 판 -->
+      <div class="grid-container">
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+      </div>
+
+      <div class="tile-container">
+
+      </div>
+    </div>
+
+    <div class="sound-controls">
+      <div class="sound-row">
+        <a class="music-button">🎵 음악 켜짐</a>
+        <input class="music-volume" type="range" min="0" max="100" step="5" aria-label="음악 크기">
+        <span class="music-level">40</span>
+      </div>
+      <div class="sound-row">
+        <a class="effects-button">💥 효과음 켜짐</a>
+        <input class="effects-volume" type="range" min="0" max="100" step="5" aria-label="효과음 크기">
+        <span class="effects-level">80</span>
+      </div>
+    </div>
+
+    <p class="game-explanation">
+      <strong class="important">조작법:</strong> <strong>방향키</strong>로 블록을 밀어요. 같은 숫자끼리 닿으면 <strong>하나로 합쳐져요!</strong>
+      잘못 움직였으면 <strong>U</strong> 또는 <strong>Ctrl+Z</strong>로 최대 5번까지 되돌릴 수 있어요.
+    </p>
+    <p class="game-explanation">
+      <strong class="important">우주 블록:</strong> 가끔 나오는 특수 블록은 같은 종류 2개를 합치면 터져요.<br>
+      ☀️ 태양 — 가로줄+세로줄 십자 폭파 · <span class="jupiter-icon"></span> 목성 — 가로줄 폭파 · 🪐 토성 — 그 세로줄 폭파 · 🌍 지구 — 위·아래·양옆 숫자 2배 · ☄️ 운석 — 그 칸이 사라짐<br>
+      🚀 3분마다 누리호가 날아와 블록 10개를 부숨 · 🛸 2분부터 3분마다 외계 비행물체가 운석을 던지고 감
+    </p>
+    <hr>
+    <p>
+    <strong class="important">Note:</strong> This site is the official version of 2048. You can play it on your phone via <a href="http://git.io/2048">http://git.io/2048.</a> All other apps or sites are derivatives or fakes, and should be used with caution.
+    </p>
+    <hr>
+    <p>
+    Created by <a href="http://gabrielecirulli.com" target="_blank">Gabriele Cirulli.</a> Based on <a href="https://itunes.apple.com/us/app/1024!/id823499224" target="_blank">1024 by Veewo Studio</a> and conceptually similar to <a href="http://asherv.com/threes/" target="_blank">Threes by Asher Vollmer.</a>
+    </p>
+  </div>
+
+  <script src="js/bind_polyfill.js"></script>
+  <script src="js/classlist_polyfill.js"></script>
+  <script src="js/animframe_polyfill.js"></script>
+  <script src="js/keyboard_input_manager.js"></script>
+  <script src="js/space_audio.js"></script>
+  <script src="js/html_actuator.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/tile.js"></script>
+  <script src="js/local_storage_manager.js"></script>
+  <script src="js/game_manager.js"></script>
+  <script src="js/space_blocks.js"></script>
+  <script src="js/space_events.js"></script>
+  <script src="js/application.js"></script>
+</body>
+</html>
